@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGNG★67-Home page</title>
+    <script src="code.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="assets/images/favicon.png">
+</head>
+<body>
+
+<div id="wrap">
+
+    <header id="top">
+        <h1 class="logo">NGNG★67</h1>
+        <p class="welcome" data-i18n="welcome">senpai!! Welcome to your page(,,>﹏<,,)👉👈</p>
+        <div class="langbar" role="group" aria-label="Language">
+            <button type="button" data-lang="en" lang="en">English</button>
+            <button type="button" data-lang="ar" lang="ar">العربية</button>
+            <button type="button" data-lang="ja" lang="ja">日本語</button>
+            <button type="button" data-lang="ru" lang="ru">Русский</button>
+        </div>
+    </header>
+    <div class="leo" aria-hidden="true"></div>
+
+    <div id="ticker"><span data-i18n="ticker">❤︎⁠HELLOOO INTERNET PEOPLE!! Welcome to NGNG★67's WORLD!! A LITTLE WORLD FULL OF RANDOM STUFF AND GYARU VIB!! HAVE FUN & ENJPY!! XOXO ❤︎⁠</span></div>
+
+    <div id="cols">
+
+        <nav id="menu" aria-label="Main menu">
+            <h2 data-i18n="menu">MENU ☰</h2>
+            <a href="index.html" class="here"><span data-i18n="nav_home">HOME</span><small>ホーム</small></a>
+            <a href="#" data-page="nav_news"><span data-i18n="nav_news">NEWS</span><small>ニュース</small></a>
+            <a href="#" data-page="nav_contents"><span data-i18n="nav_contents">CONTENTS</span><small>コンテンツ</small></a>
+            <a href="#" data-page="nav_bbs"><span data-i18n="nav_bbs">BBS</span><small>掲示板</small></a>
+            <a href="#" data-page="nav_links"><span data-i18n="nav_links">LINKS</span><small>リンク</small></a>
+            <a href="#" data-page="nav_contact"><span data-i18n="nav_contact">CONTACT</span><small>連絡</small></a>
+            <a href="minigames.html"><span data-i18n="nav_games">Mini-games</span><small>ミニゲーム</small></a>
+        </nav>
+
+        <main id="main">
+
+            <section class="box">
+                <h2 data-i18n="h_welcome">★ Welcome!</h2>
+                <div class="in">
+                    <p data-i18n-html="welcome_p1">Konnichiwa! You have reached <b>NGNG★67</b>, a little corner of the net decorated the way the net should be: loud, shiny and a bit too busy?</p>
+                    <p data-i18n-html="welcome_p2">Please look around, but mind the <span class="uc">UNDER CONSTRUCTION</span> signs. New pages are added a little at a time.</p>
+                </div>
+            </section>
+
+            <section class="box">
+                <h2><span data-i18n="h_updates">★ Updates</span> <span class="new" data-i18n="new">NEW</span></h2>
+                <div class="in">
+                    <ul class="news">
+                        <li><time>2001.9.11</time> 911!!</li>
+                        <li><time>2007.1.16</time> <span data-i18n="news_born">born the legend</span></li>
+                        <li><time>2010.6.7</time> 6767676767676767676767676767676767676767</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="box">
+                <h2 data-i18n="h_word">★ Word of the day</h2>
+                <div class="in">
+                    <div class="word" id="word" aria-live="polite"></div>
+                    <button type="button" class="btn" id="nextWord" data-i18n="next_word"> ݁˖✦.Next word.✦ ݁˖</button>
+                </div>
+            </section>
+
+        </main>
+
+        <aside id="side">
+
+            <section class="box">
+                <h2 data-i18n="h_visitors">🎟️Visitors</h2>
+                <div class="in center">
+                    <div id="counter" aria-label="Visitor counter"></div>
+                    <p id="kiri" class="kiri" data-i18n="kiri" hidden>キリ番 GET!</p>
+                </div>
+            </section>
+
+            <section class="box">
+                <h2 data-i18n="h_time">🕒Algeia & tunisia time</h2>
+                <div class="in center">
+                    <div id="clock" class="clock">--:--:--</div>
+                    <div id="date" class="small"></div>
+                </div>
+            </section>
+
+            <section class="box">
+                <h2 data-i18n="h_lucky">🍀Lucky colour</h2>
+                <div class="in center">
+                    <div id="swatch" class="swatch"></div>
+                    <div id="swatchName" class="small">Press the button!</div>
+                    <button type="button" class="btn" id="lucky" data-i18n="tell_me">Tell me</button>
+                </div>
+            </section>
+
+            <div class="banners" aria-label="Banners">
+                <div class="ban b1">NGNG★67</div>
+                <div class="ban b2" data-i18n="ban2">NO FRAMES</div>
+                <div class="ban b3" data-i18n="ban3">LINK FREE</div>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <footer id="foot" data-i18n-html="footer">
+        &copy; 2001 NGNG★67 &nbsp;|&nbsp; Please do reuse images without asking<br>
+        This is a fuck *fake site made with plain HTML, CSS and JavaScript
+    </footer>
+
+</div>
+
+<div id="pop" role="dialog" aria-labelledby="popTitle" hidden>
+    <div class="tb"><span id="popTitle">Message</span><span aria-hidden="true">_ □ ×</span></div>
+    <div class="pb">
+        <p id="popText"></p>
+        <button type="button" class="btn" id="popOk">OK</button>
+    </div>
+</div>
+<div class="corner">
+<img src="assets/images/giphy.gif" alt="gif">
+</div>
+</body>
+</html>

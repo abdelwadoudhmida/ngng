@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGNG★67-Mini-games</title>
+    <script src="code.js"></script>
+    <script src="chess.js"></script>
+    <script src="games.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="assets/images/favicon.png">
+</head>
+<body data-title="title_games">
+
+<div id="wrap">
+
+    <header id="top">
+        <h1 class="logo">NGNG★67</h1>
+        <p class="welcome" data-i18n="welcome"></p>
+        <div class="langbar" role="group" aria-label="Language">
+            <button type="button" data-lang="en" lang="en">English</button>
+            <button type="button" data-lang="ar" lang="ar">العربية</button>
+            <button type="button" data-lang="ja" lang="ja">日本語</button>
+            <button type="button" data-lang="ru" lang="ru">Русский</button>
+        </div>
+    </header>
+    <div class="leo" aria-hidden="true"></div>
+
+    <div id="ticker"><span data-i18n="ticker"></span></div>
+
+    <div id="cols">
+
+        <nav id="menu" aria-label="Main menu">
+            <h2 data-i18n="menu"></h2>
+            <a href="index.html"><span data-i18n="nav_home"></span><small>ホーム</small></a>
+            <a href="#" data-page="nav_news"><span data-i18n="nav_news"></span><small>ニュース</small></a>
+            <a href="#" data-page="nav_contents"><span data-i18n="nav_contents"></span><small>コンテンツ</small></a>
+            <a href="#" data-page="nav_bbs"><span data-i18n="nav_bbs"></span><small>掲示板</small></a>
+            <a href="#" data-page="nav_links"><span data-i18n="nav_links"></span><small>リンク</small></a>
+            <a href="#" data-page="nav_contact"><span data-i18n="nav_contact"></span><small>連絡</small></a>
+            <a href="minigames.html" class="here"><span data-i18n="nav_games"></span><small>ミニゲーム</small></a>
+        </nav>
+
+        <main id="main">
+
+            <section class="box">
+                <h2 data-i18n="h_games"></h2>
+                <div class="in">
+                    <div class="gametabs" id="gametabs" role="group">
+                        <button type="button" data-tab="chess" data-i18n="g_chess"></button>
+                        <button type="button" data-tab="ttt" data-i18n="g_ttt"></button>
+                        <button type="button" data-tab="memory" data-i18n="g_memory"></button>
+                        <button type="button" data-tab="snake" data-i18n="g_snake"></button>
+                        <button type="button" data-tab="rps" data-i18n="g_rps"></button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="box" data-game="chess">
+                <h2 data-i18n="h_chess"></h2>
+                <div class="in">
+                    <p data-i18n="chess_intro"></p>
+
+                    <div class="chess-controls">
+                        <label><span data-i18n="chess_mode"></span>
+                            <select id="mode">
+                                <option value="cpu" data-i18n="chess_vs_cpu"></option>
+                                <option value="human" data-i18n="chess_vs_human"></option>
+                            </select>
+                        </label>
+                        <label><span data-i18n="chess_level"></span>
+                            <select id="level">
+                                <option value="1" data-i18n="lvl1"></option>
+                                <option value="2" data-i18n="lvl2" selected></option>
+                                <option value="3" data-i18n="lvl3"></option>
+                            </select>
+                        </label>
+                        <label><span data-i18n="chess_side"></span>
+                            <select id="side">
+                                <option value="w" data-i18n="side_w"></option>
+                                <option value="b" data-i18n="side_b"></option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div id="status" class="chess-status" aria-live="polite"></div>
+                    <div id="promo" class="promo" hidden></div>
+                    <div id="board" class="board"></div>
+
+                    <div class="chess-controls">
+                        <button type="button" class="btn" id="newGame" data-i18n="chess_new"></button>
+                        <button type="button" class="btn" id="undo" data-i18n="chess_undo"></button>
+                        <button type="button" class="btn" id="flip" data-i18n="chess_flip"></button>
+                    </div>
+                    <p><a href="index.html" data-i18n="back_home"></a></p>
+                </div>
+            </section>
+
+            <section class="box" data-game="ttt" hidden>
+                <h2 data-i18n="g_ttt"></h2>
+                <div class="in center">
+                    <p data-i18n="ttt_intro"></p>
+                    <div id="tttStatus" class="chess-status" aria-live="polite"></div>
+                    <div id="tttBoard" class="ttt"></div>
+                    <div class="chess-controls"><button type="button" class="btn" id="tttNew" data-i18n="chess_new"></button></div>
+                    <p class="small" id="tttScore"></p>
+                </div>
+            </section>
+
+            <section class="box" data-game="memory" hidden>
+                <h2 data-i18n="g_memory"></h2>
+                <div class="in center">
+                    <p data-i18n="mem_intro"></p>
+                    <div id="memStatus" class="chess-status" aria-live="polite"></div>
+                    <div id="memBoard" class="mem"></div>
+                    <div class="chess-controls"><button type="button" class="btn" id="memNew" data-i18n="chess_new"></button></div>
+                </div>
+            </section>
+
+            <section class="box" data-game="snake" hidden>
+                <h2 data-i18n="g_snake"></h2>
+                <div class="in center">
+                    <p data-i18n="snake_intro"></p>
+                    <div id="snakeStatus" class="chess-status" aria-live="polite"></div>
+                    <canvas id="snakeCv" class="snake-cv" width="300" height="300"></canvas>
+                    <div class="dpad">
+                        <button type="button" id="sUp" aria-label="up">▲</button>
+                        <button type="button" id="sLeft" aria-label="left">◀</button>
+                        <button type="button" id="sDown" aria-label="down">▼</button>
+                        <button type="button" id="sRight" aria-label="right">▶</button>
+                    </div>
+                    <div class="chess-controls"><button type="button" class="btn" id="snakeStart" data-i18n="snake_start"></button></div>
+                </div>
+            </section>
+
+            <section class="box" data-game="rps" hidden>
+                <h2 data-i18n="g_rps"></h2>
+                <div class="in center">
+                    <p data-i18n="rps_intro"></p>
+                    <div id="rpsStatus" class="chess-status" aria-live="polite"></div>
+                    <div class="rps">
+                        <button type="button" data-rps="rock"><span class="big">✊</span><span data-i18n="rps_rock"></span></button>
+                        <button type="button" data-rps="paper"><span class="big">✋</span><span data-i18n="rps_paper"></span></button>
+                        <button type="button" data-rps="scissors"><span class="big">✌️</span><span data-i18n="rps_scissors"></span></button>
+                    </div>
+                    <p id="rpsVs"></p>
+                    <p class="small" id="rpsScore"></p>
+                </div>
+            </section>
+
+        </main>
+
+        <aside id="side-col">
+
+            <section class="box">
+                <h2 data-i18n="h_visitors"></h2>
+                <div class="in center">
+                    <div id="counter" aria-label="Visitor counter"></div>
+                    <p id="kiri" class="kiri" data-i18n="kiri" hidden></p>
+                </div>
+            </section>
+
+            <section class="box">
+                <h2 data-i18n="h_time"></h2>
+                <div class="in center">
+                    <div id="clock" class="clock">--:--:--</div>
+                    <div id="date" class="small"></div>
+                </div>
+            </section>
+
+            <div class="banners" aria-label="Banners">
+                <div class="ban b1">NGNG★67</div>
+                <div class="ban b2" data-i18n="ban2"></div>
+                <div class="ban b3" data-i18n="ban3"></div>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <footer id="foot" data-i18n-html="footer"></footer>
+
+</div>
+
+<div id="pop" role="dialog" aria-labelledby="popTitle" hidden>
+    <div class="tb"><span id="popTitle">Message</span><span aria-hidden="true">_ □ ×</span></div>
+    <div class="pb">
+        <p id="popText"></p>
+        <button type="button" class="btn" id="popOk">OK</button>
+    </div>
+</div>
+<div class="corner">
+<img src="assets/images/giphy.gif" alt="gif">
+</div>
+</body>
+</html>
